@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hangman Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-card">
+      <div class="title-row">
+        <span class="logo" aria-hidden="true">🎯</span>
+        <div>
+          <p class="eyebrow">Classic word guessing game</p>
+          <h1>Hangman</h1>
+        </div>
+      </div>
+      <p class="intro">Guess the hidden word one letter at a time. Six misses and the round is over!</p>
+    </section>
+
+    <section class="game-card" aria-label="Hangman game">
+      <div class="top-bar">
+        <div class="stat-card">
+          <span>Wins</span>
+          <strong id="wins">0</strong>
+        </div>
+        <div class="stat-card danger">
+          <span>Misses</span>
+          <strong><span id="misses">0</span>/6</strong>
+        </div>
+        <div class="stat-card">
+          <span>Streak</span>
+          <strong id="streak">0</strong>
+        </div>
+      </div>
+
+      <div class="play-area">
+        <div class="gallows-wrap" aria-label="Hangman drawing">
+          <svg class="gallows" viewBox="0 0 240 260" role="img" aria-labelledby="gallowsTitle">
+            <title id="gallowsTitle">Hangman drawing updates after wrong guesses</title>
+            <line x1="35" y1="235" x2="205" y2="235" class="frame" />
+            <line x1="70" y1="235" x2="70" y2="25" class="frame" />
+            <line x1="68" y1="25" x2="165" y2="25" class="frame" />
+            <line x1="165" y1="25" x2="165" y2="55" class="frame" />
+            <circle id="part-head" cx="165" cy="78" r="23" class="body-part" />
+            <line id="part-body" x1="165" y1="101" x2="165" y2="160" class="body-part" />
+            <line id="part-left-arm" x1="165" y1="122" x2="130" y2="145" class="body-part" />
+            <line id="part-right-arm" x1="165" y1="122" x2="200" y2="145" class="body-part" />
+            <line id="part-left-leg" x1="165" y1="160" x2="135" y2="205" class="body-part" />
+            <line id="part-right-leg" x1="165" y1="160" x2="195" y2="205" class="body-part" />
+          </svg>
+        </div>
+
+        <div class="word-panel">
+          <div id="status" class="status" role="status" aria-live="polite">Pick a letter to start guessing.</div>
+          <div id="hint" class="hint">Hint: Loading...</div>
+          <div id="word" class="word" aria-label="Hidden word"></div>
+        </div>
+      </div>
+
+      <div id="keyboard" class="keyboard" aria-label="Letter keyboard"></div>
+
+      <div class="actions">
+        <button id="newRoundBtn" class="primary-btn">New Word</button>
+        <button id="revealBtn" class="secondary-btn">Reveal</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
